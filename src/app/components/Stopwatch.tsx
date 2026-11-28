@@ -1,8 +1,8 @@
 `use client`
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export default function Stopwatch() {
-    const startTime = Date.now();
+    const startTime = useRef(Date.now());
     const [timeElapsed, setTimeElapsed] = useState(0);
 
     function roundTo(num: number, decimals: number): number {
@@ -12,7 +12,7 @@ export default function Stopwatch() {
 
     useEffect(() => {
         setInterval(() => {
-            setTimeElapsed(Math.round((Date.now() - startTime) / 1000))
+            setTimeElapsed(Math.round((Date.now() - startTime.current) / 1000))
         }, 1000)
     }, []);
 
@@ -21,7 +21,7 @@ export default function Stopwatch() {
             <div>Duration</div>
             <div>
                 {Math.floor(timeElapsed / (60 * 60))}:
-                {Math.floor(timeElapsed / 60)}:
+                {Math.floor(timeElapsed / 60) % 60}:
                 {timeElapsed % 60}
             </div>
         </div>

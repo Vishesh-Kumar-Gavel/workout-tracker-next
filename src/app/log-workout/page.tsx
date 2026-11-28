@@ -1,7 +1,7 @@
 'use client'
 import { useSearchParams } from "next/navigation"
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { loadRoutine, Routine, RoutineExercise } from "../lib/routines";
 import WeightedExerciseSetsTable from "../components/WeightedExerciseSetsTable";
 import { DraftExercise } from "../create-routine/page";
@@ -11,7 +11,7 @@ import Stopwatch from "../components/Stopwatch";
 export default function LogWorkout() {
   const searchParams = useSearchParams();
   const routineId = searchParams.get('routineId');
-
+  const startTime = useRef(Date.now());
   const [routine, setRoutine] = useState<Routine>();
   const [exercises, setExercises] = useState<DraftExercise[]>(() => {
     if (typeof window === "undefined") return [];
