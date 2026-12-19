@@ -2,12 +2,13 @@
 import { useSearchParams } from "next/navigation"
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { loadRoutine, Routine, RoutineExercise } from "../lib/routines";
+import { loadRoutine, Routine, RoutineExercise,LogWorkoutPayload , logWorkout} from "../lib/routines";
 import WeightedExerciseSetsTable from "../components/WeightedExerciseSetsTable";
 import { DraftExercise } from "../create-routine/page";
 import { buttonVariants } from "../components/Button";
 import { DRAFT_EXERCISES_KEY } from "../create-routine/page";
 import Stopwatch from "../components/Stopwatch";
+
 export default function LogWorkout() {
   const searchParams = useSearchParams();
   const routineId = searchParams.get('routineId');
@@ -44,7 +45,42 @@ export default function LogWorkout() {
     }
     );
   }, [exercises])
-  return <div className="flex flex-col w-full">
+  async function handleFinishWorkout(routine : Routine){
+    if(!routine) return;
+
+    const payload: LogWorkoutPayload = {
+      startTime:  new Date(startTime.current).toISOString(),
+      endTime: new Date().toISOString(),
+      name: routine.name,
+      workoutRequest: {
+        name: routine.name,
+        id: Number(routine.id),
+        exercises: routine.exercises.map((exercise) => ({
+          id: Number(exercise.id),
+          name: exercise.name,
+          sets: exercise.sets.map((set, index) => ({
+            durationSeconds: set.durationSeconds,
+            reps: set.reps,
+            setId: null,
+            setOrder: index,
+            timed: set.isTimed,
+            weight: set.weight,
+            weighted: set.isWeighted,
+          })),
+        })),
+      },
+    };
+
+    const result = await logWorkout(payload);
+
+    if (result) {
+      // navigate only after a successful response
+    }
+  }
+  return <div>
+    {
+      routine?
+      <div className="flex flex-col w-full">
     <header className="m-2 flex items-center justify-between px-2">
       <div>
         <h1 className="text-lg font-semibold tracking-tight text-neutral-50 md:text-xl">
@@ -73,6 +109,7 @@ export default function LogWorkout() {
         <Link
           type="submit"
           href="/workouts"
+          onClick={() => {handleFinishWorkout(routine)}}
           className={buttonVariants({ intent: "primary", size: "medium" })}
         >
           Finish
@@ -110,5 +147,8 @@ export default function LogWorkout() {
         </ul>
       }
     </div>
+  </div>:
+  <div>Routine not found</div>
+    }
   </div>
 }
