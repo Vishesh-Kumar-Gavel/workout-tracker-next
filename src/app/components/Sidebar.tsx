@@ -43,12 +43,13 @@ export default function Sidebar(){
                     </span>
                     Exercises
                 </Link>
-                <button className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-neutral-400 transition hover:bg-neutral-900/60 hover:text-neutral-100">
+                <Link href="/profile" className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-neutral-400 transition hover:bg-neutral-900/60 hover:text-neutral-100">
                     <span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-neutral-900 text-neutral-500">
                     ⚙
                     </span>
-                    Settings
-                </button>
+                    Profile
+                </Link>
+                
                 </nav>
 
                 <div className="mt-auto pt-8 text-xs text-neutral-500">
