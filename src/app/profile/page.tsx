@@ -2,14 +2,13 @@
 import { useEffect, useState } from "react";
 import WorkoutSkeleton from "../components/WorkoutSkeleton";
 import DateFromInstant from "../components/DateFromInstant";
+import {WorkoutDataResponse} from "../lib/routines"
+import Duration from "../components/Duration"
+import LoggedWorkoutCard from "../components/LoggedWorkoutCard";
 const API_URL = "http://localhost:8080"
-type WorkoutData = {
-    id: number;
-    name: string;
-    startTime: string;
-};
+
 export default function ProfilePage() {
-    const [workoutData, setWorkoutData] = useState<WorkoutData[] | null>(null);
+    const [workoutData, setWorkoutData] = useState<WorkoutDataResponse[] | null>(null);
     const [loading, setLoading] = useState(true);
     useEffect( () => {
         async function fetchData() {
@@ -41,10 +40,10 @@ export default function ProfilePage() {
         <div className="py-2">
           {loading?<WorkoutSkeleton />:workoutData ? (
           <ul>
-            {workoutData.map((workout: WorkoutData) => (
+            {workoutData.map((workout: WorkoutDataResponse) => (
               <li key={workout.id} className="flex min-h-14 items-center justify-between gap-4 rounded-lg border px-4 py-3">
-                <h3 className="font-bold min-w-0 truncate text-lg font-semibold">{workout.name}</h3>
-                <DateFromInstant instant={workout.startTime} />
+                <LoggedWorkoutCard workout={workout}/>
+
               </li>
             ))}</ul>
         ) : (

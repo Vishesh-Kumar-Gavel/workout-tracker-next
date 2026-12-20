@@ -2,6 +2,26 @@ import { DraftExercise } from "../create-routine/page";
 
 
 const API_URL = "http://localhost:8080/workouts"
+export type SetDataResponse = {
+  id: number;
+  reps: number;
+  setOrder: number;
+  weight: number;
+};
+
+export type ExerciseDataResponse = {
+  id: number;
+  name: string;
+  setLogResponseList: SetDataResponse[];
+};
+
+export type WorkoutDataResponse = {
+  id: number;
+  name: string;
+  startTime: string;
+  endTime: string;
+  exercisesLogRes: ExerciseDataResponse[];
+};
 type SetObject = {
   reps: number,
   isWeighted: boolean,
