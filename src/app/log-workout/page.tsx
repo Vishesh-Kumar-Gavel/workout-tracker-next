@@ -1,18 +1,21 @@
 'use client'
 import { useSearchParams } from "next/navigation"
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
-import { loadRoutine, Routine, RoutineExercise,LogWorkoutPayload , logWorkout} from "../lib/routines";
+import { useEffect, useState } from "react";
+import { loadRoutine, Routine,LogWorkoutPayload , logWorkout} from "../lib/routines";
 import WeightedExerciseSetsTable from "../components/WeightedExerciseSetsTable";
 import { DraftExercise } from "../create-routine/page";
 import { buttonVariants } from "../components/Button";
 import { DRAFT_EXERCISES_KEY } from "../create-routine/page";
 import Stopwatch from "../components/Stopwatch";
 
+function getCurrTime() {
+  return Date.now();
+}
 export default function LogWorkout() {
   const searchParams = useSearchParams();
   const routineId = searchParams.get('routineId');
-  const startTime = useRef(Date.now());
+  const startTime = getCurrTime();
   const [routine, setRoutine] = useState<Routine>();
   const [exercises, setExercises] = useState<DraftExercise[]>(() => {
     if (typeof window === "undefined") return [];
@@ -31,25 +34,24 @@ export default function LogWorkout() {
       setRoutine(data);
       setExercises(data.exercises as DraftExercise[])
     }
-    if (routineId !== null) {
-      const res = getRoutine(routineId);
-    }
+    if(routineId)getRoutine(routineId)
   }, [routineId])
   useEffect(() => {
-    setRoutine(prevRoutine => {
+    const updateRoutine = ()=>(setRoutine(prevRoutine => {
       if (prevRoutine)
         return {
           ...prevRoutine,
           exercises: exercises
         }
     }
-    );
+    ));
+    updateRoutine();
   }, [exercises])
   async function handleFinishWorkout(routine : Routine){
     if(!routine) return;
 
     const payload: LogWorkoutPayload = {
-      startTime:  new Date(startTime.current).toISOString(),
+      startTime:  new Date(startTime).toISOString(),
       endTime: new Date().toISOString(),
       name: routine.name,
       workoutRequest: {

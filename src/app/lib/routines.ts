@@ -1,4 +1,3 @@
-import { DraftExercise } from "../create-routine/page";
 
 
 const API_URL = "http://localhost:8080/workouts"

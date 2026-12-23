@@ -1,20 +1,19 @@
-`use client`
-import { useEffect, useRef, useState } from "react";
+'use client'
+import { useEffect, useState } from "react";
 
+function useTime() {
+    return Date.now();
+}
 export default function Stopwatch() {
-    const startTime = useRef(Date.now());
+    const [startTime] = useState(useTime());
     const [timeElapsed, setTimeElapsed] = useState(0);
 
-    function roundTo(num: number, decimals: number): number {
-        const factor = Math.pow(10, decimals);
-        return Math.round((num + Number.EPSILON) * factor) / factor;
-    }
-
     useEffect(() => {
-        setInterval(() => {
-            setTimeElapsed(Math.round((Date.now() - startTime.current) / 1000))
+        const interval = setInterval(() => {
+            setTimeElapsed(Math.round((Date.now() - startTime) / 1000))
         }, 1000)
-    }, []);
+        return ()=> clearInterval(interval);
+    }, [startTime]);
 
     return <>
         <div className="flex flex-row gap-1.5">

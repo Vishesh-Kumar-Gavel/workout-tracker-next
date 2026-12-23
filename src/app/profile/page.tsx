@@ -1,9 +1,7 @@
 'use client';
 import { useEffect, useState } from "react";
 import WorkoutSkeleton from "../components/WorkoutSkeleton";
-import DateFromInstant from "../components/DateFromInstant";
 import {WorkoutDataResponse} from "../lib/routines"
-import Duration from "../components/Duration"
 import LoggedWorkoutCard from "../components/LoggedWorkoutCard";
 const API_URL = "http://localhost:8080"
 

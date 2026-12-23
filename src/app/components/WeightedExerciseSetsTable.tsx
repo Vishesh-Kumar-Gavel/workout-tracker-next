@@ -1,7 +1,6 @@
-`use client`
-import { DraftExercise } from "../create-routine/page"
-import Link from "next/link";
-import { FormEvent, use, useEffect } from "react";
+'use client'
+import { useEffect } from "react";
+import { DraftExercise } from "../create-routine/page";
 import { buttonVariants } from "./Button";
 type WeightedExerciseSetsTableProps = {
     exercise: DraftExercise,
@@ -70,7 +69,7 @@ export default function WeightedExerciseSetsTable({ exercise, draftExercises, se
             <tbody>
                 {
                     exercise.sets.map((s, index) => (
-                        <tr key={exercise.id + "-" + index} className="">
+                        <tr key={exerciseId + "-" + index} className="">
 
                             <td className="text-left truncate">
                                 {index + 1}

@@ -1,23 +1,19 @@
 "use client"
 import { ADD_DETAILS_KEY, DRAFT_EXERCISES_KEY, DraftExercise, ROUTINE_NAME_KEY } from "../create-routine/page"
 import Link from "next/link";
-import { FormEvent, useEffect, useState } from "react";
 import WeightedExerciseSetsTable from "./WeightedExerciseSetsTable";
 import { Routine, saveRoutine } from "../lib/routines";
 
 type CreateRoutineDetailsFormProps = {
   draftExercises: DraftExercise[],
   setDraftExercises: React.Dispatch<React.SetStateAction<DraftExercise[]>>,
-  name: string | any,
+  name: string
   setName: React.Dispatch<React.SetStateAction<string>>;
   setAddDetails: React.Dispatch<React.SetStateAction<boolean>>;
 }
 
-export default function CreateRoutineDetailsForm({ draftExercises, setDraftExercises, name, setName, setAddDetails }: CreateRoutineDetailsFormProps) {
-  const [isMounted, setIsMounted] = useState<boolean>(false);
-  useEffect(() => {
-    setIsMounted(true);
-  }, [])
+export default function CreateRoutineDetailsForm({ draftExercises, setDraftExercises, name, setAddDetails }: CreateRoutineDetailsFormProps) {
+  
   function handleSave(){
     const routine : Omit<Routine, "id" | "createdAt"> = {
       name : name,
@@ -66,8 +62,7 @@ export default function CreateRoutineDetailsForm({ draftExercises, setDraftExerc
         </div>
       </header>
       <div>
-        {
-          isMounted ? <ul className="divide-y divide-neutral-800 overflow-y-auto rounded-xl border border-neutral-800 bg-neutral-950/40">
+          <ul className="divide-y divide-neutral-800 overflow-y-auto rounded-xl border border-neutral-800 bg-neutral-950/40">
             {draftExercises.length === 0 ? (
               <li className="px-4 py-8 text-center text-sm text-neutral-500">
                 No exercises found.
@@ -96,16 +91,7 @@ export default function CreateRoutineDetailsForm({ draftExercises, setDraftExerc
                 );
               })
             )}
-          </ul> :
-            <ul>
-              <ul className="divide-y">
-                <li className="px-4 py-8 text-center text-sm text-neutral-500">
-                  Loading exercises...
-                </li>
-              </ul>
-            </ul>
-        }
-
+          </ul> 
         <button
           type="submit"
           form="create-routine-form"
