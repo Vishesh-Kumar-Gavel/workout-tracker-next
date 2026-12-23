@@ -54,8 +54,8 @@ export default function CreateRoutinePage() {
       const result = await res.json();
       console.log(result);
       setExercises(result);
+      setIsMounted(true);
     }
-    setIsMounted(true);
     getExercises();
   }, []);
   useEffect(() => {

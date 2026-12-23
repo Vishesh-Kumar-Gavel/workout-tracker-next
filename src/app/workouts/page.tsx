@@ -11,13 +11,16 @@ export default function WorkoutsPage() {
   const [isMounted, setIsMounted] = useState<boolean>(false);
   useEffect(() => {
     async function fetchRoutines() {
-      const data = await loadRoutines();
-      setRoutines(data);
+      try {
+        const data = await loadRoutines();
+        setRoutines(data);
+      }finally{
+        setIsMounted(true);
+      }
     }
 
     fetchRoutines();
     // console.log(routines);
-    setIsMounted(true);
   }, []);
 
   const handleDelete = async (id: string) => {

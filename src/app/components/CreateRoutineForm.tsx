@@ -1,10 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { FormEvent, useDeferredValue, useEffect, useMemo, useState } from "react";
-import { useRouter } from "next/navigation";
+import { FormEvent, useDeferredValue, useMemo, useState } from "react";
 import { ExerciseDescriptionType } from "../exercises/page";
-import { RoutineExercise, saveRoutine } from "../lib/routines";
 import { DraftExercise } from "../create-routine/page"
 
 type CreateRoutineFormProps = {
@@ -12,15 +10,13 @@ type CreateRoutineFormProps = {
   draftExercises: DraftExercise[];
   setDraftExercises: React.Dispatch<React.SetStateAction<DraftExercise[]>>;
   setAddDetails: React.Dispatch<React.SetStateAction<boolean>>;
-  name: String | any,
-  setName: React.Dispatch<React.SetStateAction<any>>;
+  name: string
+  setName: React.Dispatch<React.SetStateAction<string>>;
 };
 
-const DEFAULT_SETS = 3;
-const DEFAULT_REPS = 10;
 
 export default function CreateRoutineForm({ exercises, draftExercises, setDraftExercises, setAddDetails, name, setName }: CreateRoutineFormProps) {
-  const router = useRouter();
+
   const [query, setQuery] = useState("");
   const [error, setError] = useState<string | null>(null);
 
